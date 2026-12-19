@@ -1,10 +1,10 @@
 # Unitree G1 全身动作跟踪、抗扰与软拳靶训练
 
-给定一段 50 Hz 的参考动作，G1 先学习在受推后保持平衡、继续做完动作，再练习沿原来的拳路按时击靶。下图用两个视角同步回放同一段动作。
+给定一段 50 Hz 的参考动作，G1 先学习在受推后保持平衡、继续做完动作，再练习沿原来的拳路按时击靶。
 
-![G1 出拳和收势的全身回放，右侧特写显示右拳轨迹与预估靶位](docs/media/g1-punch-preview.gif)
+![MuJoCo 原生查看器中，G1 抬手、右拳击出并收回，左侧保留仿真控制面板](docs/media/g1-punch-preview.gif)
 
-**从空挥到击靶**　左侧回放[示例动作](motions/chuquan_1209.npz)，右侧用青色标出拳端轨迹，橙色圆盘标出预估靶位。以 3 kgf 为例，右拳预计在约 1.53 秒时接触靶面。这里展示的是 NPZ 的几何预览。正式训练会用第一阶段策略的实际空挥重新标定，击打力度由仿真接触力计算。
+**MuJoCo 仿真回放**　动图直接录自 MuJoCo Viewer 窗口，展示随包策略在[固定场景](transfer/assets/supermimic_g1/scene_29dof.xml)中的出拳和收势。软靶通过反力作用在右手上，画面中没有实体靶盘。可运行 `./run.sh transfer-check --pad-kgf 3.0` 复测示例策略的击打峰值。
 
 [首次运行](#首次运行) · [抗扰训练](#第一阶段抗扰训练) · [选择检查点](#选择检查点) · [软拳靶训练](#第二阶段软拳靶训练) · [击靶评测](#击靶评测) · [导出策略](#导出策略) · [接入新动作](#接入新动作) · [来源与许可](#来源与许可)
 
@@ -116,7 +116,7 @@ PAD_KGF=3.0
 ./run.sh preview --auto-pad --motion "$MOTION" --pad-kgf "$PAD_KGF"
 ```
 
-**出拳手和接触时间**　程序按 G1 的关节位置和根节点姿态计算双手轨迹，结合手速、方向和手臂伸展幅度识别每一拳。上方动图对应一次右拳，输出中 `hand` 为 `right`，`contact_frame` 约为 76.33，`reach_frame` 为 81。帧从 0 开始，初触发生在完全伸展之前。
+**出拳手和接触时间**　程序根据 G1 的关节位置和根节点姿态计算双手轨迹，结合手速、方向和手臂伸展幅度识别每一拳。以[示例动作](motions/chuquan_1209.npz)和 3 kgf 为例，输出中 `hand` 为 `right`，`contact_frame` 约为 76.33（1.53 秒），`reach_frame` 为 81。帧从 0 开始。这里的初触时间由 NPZ 估算，正式训练时还会用第一阶段的实际空挥校准。
 
 **靶位和压入行程**　`centre_m` 是相对于仿真环境原点的靶心坐标，单位为米。程序从拳端最大伸展点向来拳一侧回退一段距离，给拳头留出压入软靶的行程。初始回退距离等于目标力除以靶面刚度，刚度为 1000 N/m。
 
@@ -338,5 +338,5 @@ PY
 - 全身动作跟踪、世界模型和策略训练基于 [HybridRobotics / SuperMimic](https://github.com/HybridRobotics/supermimic)。本工程增加本地动作加载、分阶段训练和击靶评测。[代码改动说明](supermimic/README.md#版本与修改) · [Apache 2.0 许可](supermimic/LICENSE)
 - 仿真环境和 [G1 模型](mjlab_research/src/mjlab/asset_zoo/robots/unitree_g1) 来自 [HybridRobotics / MJLab Research](https://github.com/HybridRobotics/mjlab_research)，该项目在 [MJLab](https://github.com/mujocolab/mjlab) 上扩展了动作跟踪功能。[MJLab 许可（Apache 2.0）](mjlab_research/LICENSE)
 - 物理参数随机化和推扰逻辑参考 [RoboParty / UFO 的 `4f1a6f6` 版本](https://github.com/Roboparty/UFO/tree/4f1a6f6d31a8e62fb0baef6c7ad0b110d7c3fb82)，适配代码见 [ufo_robust.py](supermimic/src/supermimic/tasks/ufo_robust.py)。UFO 采用 [CC BY-NC 4.0（署名、非商业性使用）](supermimic/ROBOPARTY_UFO_CC_BY_NC_4_LICENSE.txt)。[math.py](supermimic/src/ufo/math.py#L1-L9) 另有 NVIDIA 的授权限制，使用或再分发该文件前请核对文件头声明。
-- 预览动图用 [G1 模型](mjlab_research/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml) 回放[示例 NPZ](motions/chuquan_1209.npz) 生成。示例动作、部署起步状态和场景文件可用 [profile.json](transfer/profile.json) 中的 SHA-256 核对。两份示例策略的校验方法见[资源校验测试](supermimic/tests/test_transfer.py#L56-L70)。仓库未单独列明示例动作和权重的使用许可。
+- 首页动图录自 MuJoCo 原生查看器，回放[示例策略](transfer/)在[固定场景复测](supermimic/src/supermimic/transfer/sim.py)中产生的仿真状态。示例动作、部署起步状态和场景文件可用 [profile.json](transfer/profile.json) 中的 SHA-256 核对。两份示例策略的校验方法见[资源校验测试](supermimic/tests/test_transfer.py#L56-L70)。仓库未单独列明示例动作和权重的使用许可。
 - 固定场景复测随附 [MuJoCo 3.3.6](https://github.com/google-deepmind/mujoco/releases/tag/3.3.6) 的头文件和动态库。[Apache 2.0 许可](transfer/simulate/mujoco/LICENSE) · [第三方声明](transfer/simulate/mujoco/THIRD_PARTY_NOTICES)
