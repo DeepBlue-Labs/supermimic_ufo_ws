@@ -1,0 +1,16 @@
+/.tools/
+/runs/
+**/.venv/
+**/logs/
+**/wandb/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.py[cod]
+*.so
+*.pt
+*.onnx
+*.log
+!/transfer/actor_009000.pt
+!/transfer/actor_00064.pt
+!/transfer/simulate/mujoco/lib/libmujoco.so

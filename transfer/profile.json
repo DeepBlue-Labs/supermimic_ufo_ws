@@ -1,0 +1,40 @@
+{
+  "actor_sha256": "57f1193e6c876abe6de0f93578e1bb5bed907d49eaa161b81d6585b605b872d1",
+  "reference_sha256": "5d39a5335508dcf850be3e816a66706a7d2a2893a1a5d989d95809356ab26d6b",
+  "source_motion_sha256": "6238accb726d7d52641ca7f3636dace3005f781ee084ee53dcccefc309516f46",
+  "captures": {
+    "interactive": {
+      "frame0_tick": 340,
+      "root_xyz": [
+        -0.01066736635220751,
+        -0.005618289749945169,
+        0.7153140142487435
+      ],
+      "root_v": [
+        0.1940988117859506,
+        0.03082851896085872,
+        -0.2252285558908992
+      ],
+      "trace_sha256": "5e212f710eaa543c48c0438ef8cab13e560baa7fcf1c10bd0346e5f4408b81fc"
+    },
+    "nominal": {
+      "frame0_tick": 270,
+      "root_xyz": [
+        -0.05158515407891541,
+        0.004360957547494639,
+        0.7147244859086961
+      ],
+      "root_v": [
+        0.1754569591200653,
+        -0.01208431211280374,
+        -0.2214571158779335
+      ],
+      "trace_sha256": "a7052b6a9e1974389489c61e6ffb26afc33b4ccf391d10de7763c3a87f349b6e"
+    }
+  },
+  "profile_sha256": "8dd28785bdaf48d0145d67adcb19f15621655f9bd4d5c12137d02899c839654d",
+  "scene_files": {
+    "g1_29dof.xml": "423e28bd718b19f7a65cda539b6f794ddbb268b4b9bdbd85f4bd982b30729617",
+    "scene_29dof.xml": "e254f11acce2ec6f6efa5bf9b15e288bbd0ca29aeeabb1e1d0fea92f65436bbf"
+  }
+}
