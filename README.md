@@ -4,7 +4,7 @@
 
 ![MuJoCo 原生查看器中，G1 抬手、右拳击出并收回，左侧保留仿真控制面板](docs/media/g1-punch-preview.gif)
 
-**MuJoCo 仿真回放**　动图直接录自 MuJoCo Viewer 窗口，展示随包策略在[固定场景](transfer/assets/supermimic_g1/scene_29dof.xml)中的出拳和收势。软靶通过反力作用在右手上，画面中没有实体靶盘。可运行 `./run.sh transfer-check --pad-kgf 3.0` 复测示例策略的击打峰值。
+**MuJoCo 仿真回放**　展示随包策略在[固定场景](transfer/assets/supermimic_g1/scene_29dof.xml)中的出拳和收势。软靶通过反力作用在右手上，画面中没有实体靶盘。可运行 `./run.sh transfer-check --pad-kgf 3.0` 复测示例策略的击打峰值。
 
 [首次运行](#首次运行) · [抗扰训练](#第一阶段抗扰训练) · [选择检查点](#选择检查点) · [软拳靶训练](#第二阶段软拳靶训练) · [击靶评测](#击靶评测) · [导出策略](#导出策略) · [接入新动作](#接入新动作) · [来源与许可](#来源与许可)
 
